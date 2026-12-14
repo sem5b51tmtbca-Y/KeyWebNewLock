@@ -1,1 +1,638 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>New Lock Key Generator</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            padding: 20px;
+        }
+
+        .panel {
+            background: white;
+            max-width: 480px;
+            margin: auto;
+            padding: 18px;
+            border-radius: 6px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.15);
+        }
+
+        .panel-large {
+            max-width: 650px;
+        }
+
+        .row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .row label {
+            width: 95px;
+            min-width: 95px;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="password"] {
+            flex: 1;
+            min-width: 0;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        /* RADIO BUTTON DESIGN */
+
+        .radio-group {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px 10px;
+            margin-bottom: 25px;
+            width: 100%;
+        }
+
+        .custom-radio {
+            display: flex;
+            align-items: center;
+            white-space: nowrap;
+            font-size: 14px;
+            cursor: pointer;
+            position: relative;
+            font-weight: normal;
+            user-select: none;
+            width: auto;
+        }
+
+        .custom-radio input {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .radio-circle {
+            width: 18px;
+            height: 18px;
+            min-width: 18px;
+            border: 2px solid rgb(0, 70, 140);
+            border-radius: 50%;
+            margin-right: 6px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .custom-radio input:checked + .radio-circle::after {
+            content: "";
+            width: 10px;
+            height: 10px;
+            background: rgb(0, 70, 140);
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* BUTTON DESIGN */
+
+        .button-row {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .gradient-button {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            color: midnightblue;
+            cursor: pointer;
+            border: 2px solid rgb(0,70,140);
+            border-radius: 6px;
+
+            background: linear-gradient(
+                to right,
+                rgb(0,70,140) 0%,
+                rgb(0,70,140) 30%,
+                white 40%,
+                white 60%,
+                rgb(0,70,140) 70%,
+                rgb(0,70,140) 100%
+            );
+        }
+
+        .button-row .gradient-button {
+            width: 160px;
+        }
+
+        button:hover {
+            background: #dce8f5;
+        }
+
+        @media (max-width: 480px) {
+            .radio-group {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .button-row .gradient-button {
+                width: 50%;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- LOGIN PANEL -->
+
+    <div class="panel" id="loginPanel">
+
+        <h3 style="text-align:center">Login</h3>
+
+        <div class="row">
+            <label>User:</label>
+            <input type="text" id="loginUser">
+        </div>
+
+        <div class="row">
+            <label>Password:</label>
+            <input type="password" id="loginPass">
+        </div>
+
+        <button class="gradient-button" onclick="login()">
+            Login
+        </button>
+
+    </div>
+
+
+    <!-- KEY GENERATOR PANEL -->
+
+    <div class="panel panel-large" id="appPanel" style="display:none">
+
+        <!-- 9 RADIO BUTTONS -->
+
+        <div class="radio-group">
+
+            <label class="custom-radio">
+                <input type="radio" name="mode" id="RbSawing" checked>
+                <span class="radio-circle"></span>
+                WSawing
+            </label>
+
+            <label class="custom-radio">
+                <input type="radio" name="mode" id="RbBSawing">
+                <span class="radio-circle"></span>
+                BSawing
+            </label>
+
+            <label class="custom-radio">
+                <input type="radio" name="mode" id="RbShape">
+                <span class="radio-circle"></span>
+                WShape
+            </label>
+
+            <label class="custom-radio">
+                <input type="radio" name="mode" id="RbBShape">
+                <span class="radio-circle"></span>
+                BShape
+            </label>
+
+            <label class="custom-radio">
+                <input type="radio" name="mode" id="RbMulti">
+                <span class="radio-circle"></span>
+                WMulti
+            </label>
+
+            <label class="custom-radio">
+                <input type="radio" name="mode" id="RbBMulti">
+                <span class="radio-circle"></span>
+                BMulti
+            </label>
+
+            <label class="custom-radio">
+                <input type="radio" name="mode" id="Rb4P">
+                <span class="radio-circle"></span>
+                4P
+            </label>
+
+            <label class="custom-radio">
+                <input type="radio" name="mode" id="RbFancy">
+                <span class="radio-circle"></span>
+                Fancy
+            </label>
+
+            <label class="custom-radio">
+                <input type="radio" name="mode" id="RbFacet">
+                <span class="radio-circle"></span>
+                Facet
+            </label>
+
+        </div>
+
+
+        <!-- MACHINE ID -->
+
+        <div class="row">
+            <label>MachineID:</label>
+            <input type="text" id="TxtMachinID">
+        </div>
+
+
+        <!-- DAYS -->
+
+        <div class="row">
+            <label>Days:</label>
+            <input type="number" id="NoofDay" min="1" step="1">
+        </div>
+
+
+        <!-- KEY -->
+
+        <div class="row">
+            <label>Key:</label>
+            <input type="text" id="TxtKey">
+        </div>
+
+
+        <!-- BUTTONS -->
+
+        <div class="button-row">
+
+            <button class="gradient-button"
+                    id="BtnKeyGen"
+                    onclick="generateKey()">
+                Key Generate
+            </button>
+
+            <button class="gradient-button"
+                    id="BtnKeyClear"
+                    onclick="clearFields()">
+                Clear
+            </button>
+
+        </div>
+
+    </div>
+
+
+<script>
+
+/* =====================================
+   LOGIN LOGIC
+===================================== */
+
+const USERNAME = "utpladmin";
+const PASSWORD = "ut2026";
+
+function login() {
+
+    const u = document.getElementById("loginUser").value.trim();
+    const p = document.getElementById("loginPass").value.trim();
+
+    if (u === USERNAME && p === PASSWORD) {
+
+        // Save username and password in browser
+        localStorage.setItem("savedUser", u);
+        localStorage.setItem("savedPass", p);
+
+        document.getElementById("loginPanel").style.display = "none";
+        document.getElementById("appPanel").style.display = "block";
+
+    }
+    else {
+
+        alert("Invalid username or password");
+
+    }
+}
+
+
+/* =====================================
+   MACHINE ID PREFIX AND MODE CODE
+   SAME AS C#
+===================================== */
+
+const modeSettings = {
+
+    RbSawing: {
+        prefix: "ALSW",
+        modeCode: "S"
+    },
+
+    RbBSawing: {
+        prefix: "ALSB",
+        modeCode: "S"
+    },
+
+    RbShape: {
+        prefix: "ASCW",
+        modeCode: "S"
+    },
+
+    RbBShape: {
+        prefix: "ASCB",
+        modeCode: "S"
+    },
+
+    RbMulti: {
+        prefix: "ALMW",
+        modeCode: "M"
+    },
+
+    RbBMulti: {
+        prefix: "ALMB",
+        modeCode: "M"
+    },
+
+    Rb4P: {
+        prefix: "A4SW",
+        modeCode: "P"
+    },
+
+    RbFancy: {
+        prefix: "AFSB",
+        modeCode: "F"
+    },
+
+    RbFacet: {
+        prefix: "AFCB",
+        modeCode: "F"
+    }
+
+};
+
+
+/* =====================================
+   GET SELECTED RADIO BUTTON
+===================================== */
+
+function getSelectedMode() {
+
+    for (const id in modeSettings) {
+
+        if (document.getElementById(id).checked) {
+
+            return modeSettings[id];
+
+        }
+
+    }
+
+    return {
+        prefix: "",
+        modeCode: "X"
+    };
+
+}
+
+
+/* =====================================
+   UPDATE MACHINE ID PREFIX
+
+   Keeps the existing 16-character
+   hash and changes only the prefix.
+===================================== */
+
+function updateMachineID() {
+
+    const machineInput = document.getElementById("TxtMachinID");
+
+    const machineIdFull = machineInput.value.trim();
+
+    const selectedMode = getSelectedMode();
+
+    if (machineIdFull.length === 20) {
+
+        const hashPart = machineIdFull.substring(4, 20);
+
+        machineInput.value = selectedMode.prefix + hashPart;
+
+    }
+
+}
+
+
+/* RADIO BUTTON CHANGE EVENTS */
+
+for (const id in modeSettings) {
+
+    document.getElementById(id).addEventListener("change", function () {
+
+        updateMachineID();
+
+    });
+
+}
+
+
+/* =====================================
+   KEY GENERATION
+   SAME AS C#
+===================================== */
+
+function generateKey() {
+
+    const machineInput = document.getElementById("TxtMachinID");
+
+    const machineIdFull = machineInput.value.trim();
+
+    const days = document.getElementById("NoofDay").value.trim();
+
+
+    // VALIDATION
+
+    if (!days) {
+
+        alert("Please enter the number of days.");
+
+        return;
+
+    }
+
+    if (!/^\d+$/.test(days) || Number(days) < 1) {
+
+        alert("Please enter a valid number of days.");
+
+        return;
+
+    }
+
+    if (!machineIdFull) {
+
+        alert("Please enter the Machine ID.");
+
+        return;
+
+    }
+
+    if (machineIdFull.length !== 20) {
+
+        alert("Please enter a valid 20-character Machine ID.");
+
+        return;
+
+    }
+
+
+    // SELECTED MODE
+
+    const selectedMode = getSelectedMode();
+
+    const modeCode = selectedMode.modeCode;
+
+
+    // APPLY SELECTED PREFIX
+
+    const hashPart = machineIdFull.substring(4, 20);
+
+    const updatedMachineID = selectedMode.prefix + hashPart;
+
+    machineInput.value = updatedMachineID;
+
+
+    // SAME MACHINE ID EXTRACTION AS C#
+
+    const thirdDigit = updatedMachineID.substring(2, 3);
+
+    const lastFourDigits =
+        updatedMachineID.substring(updatedMachineID.length - 4);
+
+    const machineID = thirdDigit + lastFourDigits;
+
+
+    // CURRENT DATE yyyy-MM-dd
+
+    const now = new Date();
+
+    const year = now.getFullYear();
+
+    const month = String(now.getMonth() + 1).padStart(2, "0");
+
+    const day = String(now.getDate()).padStart(2, "0");
+
+    const currentDate = `${year}-${month}-${day}`;
+
+
+    // COMBINE EXACTLY LIKE C#
+
+    const combined =
+        `${machineID}|${days}|${currentDate}|${modeCode}`;
+
+
+    // UTF-8 ENCODING
+
+    const bytesToEncode = new TextEncoder().encode(combined);
+
+
+    // BASE32 ENCODING
+
+    const generatedKey = base32Encode(bytesToEncode);
+
+
+    // DISPLAY GENERATED KEY
+
+    document.getElementById("TxtKey").value = generatedKey;
+
+}
+
+
+/* =====================================
+   CUSTOM BASE32 ENCODE
+   EXACT SAME ALPHABET AS C#
+===================================== */
+
+function base32Encode(bytes) {
+
+    const base32Chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ236794";
+
+    let result = "";
+
+    let bitIndex = 0;
+
+    let currentByte = 0;
+
+
+    for (let i = 0; i < bytes.length; i++) {
+
+        currentByte = (currentByte << 8) | bytes[i];
+
+        bitIndex += 8;
+
+
+        while (bitIndex >= 5) {
+
+            bitIndex -= 5;
+
+            const index = (currentByte >> bitIndex) & 0x1F;
+
+            result += base32Chars[index];
+
+        }
+
+    }
+
+
+    if (bitIndex > 0) {
+
+        const index = (currentByte << (5 - bitIndex)) & 0x1F;
+
+        result += base32Chars[index];
+
+    }
+
+
+    return result;
+
+}
+
+
+/* =====================================
+   CLEAR BUTTON
+===================================== */
+
+function clearFields() {
+
+    document.getElementById("TxtMachinID").value = "";
+
+    document.getElementById("NoofDay").value = "";
+
+    document.getElementById("TxtKey").value = "";
+
+}
+/* =====================================
+   LOAD SAVED LOGIN DETAILS
+===================================== */
+
+window.onload = function () {
+
+    const savedUser = localStorage.getItem("savedUser");
+    const savedPass = localStorage.getItem("savedPass");
+
+    if (savedUser) {
+        document.getElementById("loginUser").value = savedUser;
+    }
+
+    if (savedPass) {
+        document.getElementById("loginPass").value = savedPass;
+    }
+
+};
+
+</script>
+
+</body>
+</html>
